@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tab Hibernator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <span class="logo">❄️ Tab Hibernator</span>
+      <label class="toggle" title="Enable/disable hibernation">
+        <input type="checkbox" id="enabledToggle">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat">
+        <span id="hibernatedCount">0</span>
+        <small>tabs hibernated</small>
+      </div>
+      <div class="stat">
+        <span id="mbSaved">0 MB</span>
+        <small>est. saved</small>
+      </div>
+    </div>
+
+    <!-- Threshold -->
+    <section class="section">
+      <div class="section-title">Hibernate after</div>
+      <div class="segmented" id="thresholdGroup">
+        <button data-minutes="15">15 min</button>
+        <button data-minutes="30">30 min</button>
+        <button data-minutes="60">60 min</button>
+      </div>
+    </section>
+
+    <!-- Whitelist -->
+    <section class="section">
+      <div class="section-title">Whitelist</div>
+      <div class="input-row">
+        <input type="text" id="whitelistInput" placeholder="example.com">
+        <button id="addDomain" class="btn-primary">Add</button>
+      </div>
+      <ul id="whitelistItems" class="tag-list"></ul>
+    </section>
+
+    <!-- Hibernated Tabs -->
+    <section class="section">
+      <div class="section-title">Hibernated tabs</div>
+      <ul id="hibernatedTabs" class="tab-list">
+        <li class="empty">No hibernated tabs</li>
+      </ul>
+    </section>
+
+    <!-- Footer action -->
+    <button id="hibernateAll" class="btn-full">⚡ Hibernate All Now</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
